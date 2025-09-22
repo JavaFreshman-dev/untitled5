@@ -1,0 +1,118 @@
+<html>
+<head>
+<title>StoreProject.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cc7832;}
+.s1 { color: #a9b7c6;}
+.s2 { color: #808080;}
+.s3 { color: #6897bb;}
+.s4 { color: #6a8759;}
+</style>
+</head>
+<body bgcolor="#2b2b2b">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+StoreProject.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">org.example</span><span class="s0">;</span>
+
+<span class="s0">import </span><span class="s1">java.util.Scanner</span><span class="s0">;</span>
+
+<span class="s0">public class </span><span class="s1">StoreProject {</span>
+
+    <span class="s2">// начальные запасы продуктов</span>
+    <span class="s0">private int </span><span class="s1">kartoshka = </span><span class="s3">10</span><span class="s0">;</span>
+    <span class="s0">private int </span><span class="s1">luk = </span><span class="s3">8</span><span class="s0">;</span>
+    <span class="s0">private int </span><span class="s1">morkov = </span><span class="s3">6</span><span class="s0">;</span>
+
+    <span class="s0">public boolean </span><span class="s1">foodstore() {</span>
+        <span class="s1">Scanner scanner = </span><span class="s0">new </span><span class="s1">Scanner(System.in)</span><span class="s0">;</span>
+
+        <span class="s0">while </span><span class="s1">(</span><span class="s0">true</span><span class="s1">) {</span>
+            <span class="s1">System.out.println(</span><span class="s4">&quot;</span><span class="s0">\n</span><span class="s4">=== Магазин ===&quot;</span><span class="s1">)</span><span class="s0">;</span>
+            <span class="s1">System.out.println(</span><span class="s4">&quot;1. Продать картошку&quot;</span><span class="s1">)</span><span class="s0">;</span>
+            <span class="s1">System.out.println(</span><span class="s4">&quot;2. Продать лук&quot;</span><span class="s1">)</span><span class="s0">;</span>
+            <span class="s1">System.out.println(</span><span class="s4">&quot;3. Продать морковь&quot;</span><span class="s1">)</span><span class="s0">;</span>
+            <span class="s1">System.out.println(</span><span class="s4">&quot;4. Показать остатки&quot;</span><span class="s1">)</span><span class="s0">;</span>
+            <span class="s1">System.out.println(</span><span class="s4">&quot;0. Выйти&quot;</span><span class="s1">)</span><span class="s0">;</span>
+            <span class="s1">System.out.print(</span><span class="s4">&quot;Выберите действие: &quot;</span><span class="s1">)</span><span class="s0">;</span>
+
+            <span class="s0">int </span><span class="s1">choice = scanner.nextInt()</span><span class="s0">;</span>
+
+            <span class="s0">switch </span><span class="s1">(choice) {</span>
+                <span class="s0">case </span><span class="s3">1</span><span class="s1">:</span>
+                    <span class="s1">sellProduct(</span><span class="s4">&quot;Kartoshka&quot;</span><span class="s1">)</span><span class="s0">;</span>
+                    <span class="s0">break;</span>
+                <span class="s0">case </span><span class="s3">2</span><span class="s1">:</span>
+                    <span class="s1">sellProduct(</span><span class="s4">&quot;Luk&quot;</span><span class="s1">)</span><span class="s0">;</span>
+                    <span class="s0">break;</span>
+                <span class="s0">case </span><span class="s3">3</span><span class="s1">:</span>
+                    <span class="s1">sellProduct(</span><span class="s4">&quot;Morkov&quot;</span><span class="s1">)</span><span class="s0">;</span>
+                    <span class="s0">break;</span>
+                <span class="s0">case </span><span class="s3">4</span><span class="s1">:</span>
+                    <span class="s1">showStock()</span><span class="s0">;</span>
+                    <span class="s0">break;</span>
+                <span class="s0">case </span><span class="s3">0</span><span class="s1">:</span>
+                    <span class="s1">System.out.println(</span><span class="s4">&quot;Выход из программы...&quot;</span><span class="s1">)</span><span class="s0">;</span>
+                    <span class="s0">return false;</span>
+                <span class="s0">default</span><span class="s1">:</span>
+                    <span class="s1">System.out.println(</span><span class="s4">&quot;Неверный выбор! Попробуйте снова.&quot;</span><span class="s1">)</span><span class="s0">;</span>
+            <span class="s1">}</span>
+        <span class="s1">}</span>
+    <span class="s1">}</span>
+
+    <span class="s2">// функция продажи товара</span>
+    <span class="s0">private void </span><span class="s1">sellProduct(String product) {</span>
+        <span class="s1">Scanner scanner = </span><span class="s0">new </span><span class="s1">Scanner(System.in)</span><span class="s0">;</span>
+        <span class="s1">System.out.print(</span><span class="s4">&quot;Введите количество для продажи: &quot;</span><span class="s1">)</span><span class="s0">;</span>
+        <span class="s0">int </span><span class="s1">count = scanner.nextInt()</span><span class="s0">;</span>
+
+        <span class="s0">switch </span><span class="s1">(product) {</span>
+            <span class="s0">case </span><span class="s4">&quot;Kartoshka&quot;</span><span class="s1">:</span>
+                <span class="s0">if </span><span class="s1">(kartoshka &gt;= count) {</span>
+                    <span class="s1">kartoshka -= count</span><span class="s0">;</span>
+                    <span class="s1">System.out.println(</span><span class="s4">&quot;Продано &quot; </span><span class="s1">+ count + </span><span class="s4">&quot; картошки. Остаток: &quot; </span><span class="s1">+ kartoshka)</span><span class="s0">;</span>
+                <span class="s1">} </span><span class="s0">else </span><span class="s1">{</span>
+                    <span class="s1">System.out.println(</span><span class="s4">&quot;Недостаточно картошки! Остаток: &quot; </span><span class="s1">+ kartoshka)</span><span class="s0">;</span>
+                <span class="s1">}</span>
+                <span class="s0">break;</span>
+
+            <span class="s0">case </span><span class="s4">&quot;Luk&quot;</span><span class="s1">:</span>
+                <span class="s0">if </span><span class="s1">(luk &gt;= count) {</span>
+                    <span class="s1">luk -= count</span><span class="s0">;</span>
+                    <span class="s1">System.out.println(</span><span class="s4">&quot;Продано &quot; </span><span class="s1">+ count + </span><span class="s4">&quot; лука. Остаток: &quot; </span><span class="s1">+ luk)</span><span class="s0">;</span>
+                <span class="s1">} </span><span class="s0">else </span><span class="s1">{</span>
+                    <span class="s1">System.out.println(</span><span class="s4">&quot;Недостаточно лука! Остаток: &quot; </span><span class="s1">+ luk)</span><span class="s0">;</span>
+                <span class="s1">}</span>
+                <span class="s0">break;</span>
+
+            <span class="s0">case </span><span class="s4">&quot;Morkov&quot;</span><span class="s1">:</span>
+                <span class="s0">if </span><span class="s1">(morkov &gt;= count) {</span>
+                    <span class="s1">morkov -= count</span><span class="s0">;</span>
+                    <span class="s1">System.out.println(</span><span class="s4">&quot;Продано &quot; </span><span class="s1">+ count + </span><span class="s4">&quot; моркови. Остаток: &quot; </span><span class="s1">+ morkov)</span><span class="s0">;</span>
+                <span class="s1">} </span><span class="s0">else </span><span class="s1">{</span>
+                    <span class="s1">System.out.println(</span><span class="s4">&quot;Недостаточно моркови! Остаток: &quot; </span><span class="s1">+ morkov)</span><span class="s0">;</span>
+                <span class="s1">}</span>
+                <span class="s0">break;</span>
+        <span class="s1">}</span>
+    <span class="s1">}</span>
+
+    <span class="s2">// показать остатки товаров</span>
+    <span class="s0">private void </span><span class="s1">showStock() {</span>
+        <span class="s1">System.out.println(</span><span class="s4">&quot;</span><span class="s0">\n</span><span class="s4">=== Остатки на складе ===&quot;</span><span class="s1">)</span><span class="s0">;</span>
+        <span class="s1">System.out.println(</span><span class="s4">&quot;Картошка: &quot; </span><span class="s1">+ kartoshka)</span><span class="s0">;</span>
+        <span class="s1">System.out.println(</span><span class="s4">&quot;Лук: &quot; </span><span class="s1">+ luk)</span><span class="s0">;</span>
+        <span class="s1">System.out.println(</span><span class="s4">&quot;Морковь: &quot; </span><span class="s1">+ morkov)</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">// запуск программы</span>
+    <span class="s0">public static void </span><span class="s1">main(String[] args) {</span>
+        <span class="s1">StoreProject store = </span><span class="s0">new </span><span class="s1">StoreProject()</span><span class="s0">;</span>
+        <span class="s1">store.foodstore()</span><span class="s0">;</span>
+    <span class="s1">}</span>
+<span class="s1">}</span>
+</pre>
+</body>
+</html>
